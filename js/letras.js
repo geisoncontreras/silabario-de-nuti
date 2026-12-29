@@ -165,7 +165,7 @@ const LETRAS={
   frase:{w:['La','niña','come','piña'],t:'La niña come piña.',dib:'niña'}},
  // r suave: nunca va al empezar una palabra, por eso se enseña entre dos vocales, como en el libro (ara, ere, iri, oro, uru)
  //  fin: fichas de "Descubre palabras" que solo pueden ir al final
- rs:{M:'r',m:'r',tit:'ara',nom:'ere',sil:['ara','ere','iri','oro','uru'],vuelan:['ar','er','ir','or','ur'],dato:'Suena suave, como en loro',sin:['canasta','escribe'],con:[],
+ rs:{M:'r',m:'r',tit:'r',ico:'🦜',nom:'ere',sil:['ara','ere','iri','oro','uru'],vuelan:['ar','er','ir','or','ur'],dato:'Suena suave, como en loro',sin:['canasta','escribe'],con:[],
   palabras:[['loro',['lo','ro']],['pera',['pe','ra']],['toro',['to','ro']],['cara',['ca','ra']]],
   piezas:['lo','pe','to','ro','ra'],fin:['ro','ra'],hallar:{loro:'loro',pera:'pera',toro:'toro',pepe:'Pepe'},risa:['lolo','toto'],otras:['lora','loto','pero','pelo','peto','tope'],
   figuras:{loro:'🦜',pera:'🍐',toro:'🐂',cara:'🙂'},
