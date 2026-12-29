@@ -1,5 +1,5 @@
 {
-"version": 1798586820,
+"version": 1798587197,
 "app": 12,
 "archivos": {
 "font/f6.woff2": "d2e6ffd4b134f7ead259ab52c0bb36bb2490e3d70e52b76581ecae3f3377a78c",
@@ -13,11 +13,11 @@
 "img/nuti2-morada.webp": "494b050c3a3545b10274caa09b41c493301e354fafbc56fd5b411aec5ba92017",
 "img/nuti2-roja.webp": "073cb1f7a9da4072c5fd658f29b6bbe073ea6bf9b73a47955addee6e8bf0565a",
 "img/nuti2-verde.webp": "0bc46bf91c463aa94b72978b8059a1abe36c1101dae7c98db9cc1650d4241e1b",
-"index.html": "de563182248bbf9fee1701a7c6148808396219834db5ee0941fc33e8fcab7ff4",
+"index.html": "5bfb7ae828a16fa3537967874d9af0ce22ee5643fda1073c441437c9c0ef09ae",
 "js/app.js": "6b137edd8f3ec7af195ab5bc4dc148d5d32e93c53339e1990113116a4ac1c6dd",
-"js/letras.js": "a5f137e26dd38ba489919d852b24dba97e4304f7da648f87ba48ce5382b70e11",
-"js/menu.js": "0b567dd298a9a7879d02b8b5ff2938d7e6a024dbe3790b750e7c80c7f74e5aba",
-"js/minijuegos.js": "ad2cfff1fe7be4cf22d17ddd241dd7dbe0b4eb88f96f7e91b19070b74e0402c6",
+"js/letras.js": "772d2ff83fb22493555bd2e877adaa037da3ab80dfdd200060a11ba5c3fdc72a",
+"js/menu.js": "d3139ea760290b822f73d88913b7fc6cb22aeb6dfcc99c7c9f66b0357d7e18f0",
+"js/minijuegos.js": "e579c2a1a00a295618a083eb4ab84d34a7c9b513ce07a2c9f301e40e1bcb46b1",
 "js/minijuegos2.js": "e9d9a20e7dca16783beedcbaf7c039d96c96f535f9d05c61fea3d20256ecefd9",
 "js/regalos.js": "e3e66093d849e17296060003d826baaf2c41f9bd4f6277a2325fd06665971de2",
 "js/teclado.js": "63a244d99f94385f0cfa200485b45d2c195260d59c56f7a9564e29019fcf551b",
