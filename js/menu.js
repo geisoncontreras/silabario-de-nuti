@@ -12,7 +12,7 @@ const JUEGOS=[
  {id:'sopa',n:'Sopa de letras',c:'#3f7fd9',ir:()=>jugar(Sopa)}];
 let irisT=null,saludado=false,ultimo=-1;
 // deja el escenario en blanco antes de cada escena
-function limpia(){run++;jobs=[];voc=[];letra=null;tarjeta=-9;cartaDe=null;accept=false;bubble=null;stones=[];under=prev=null;endBank=null;startBank=0;parts=[];fly=[];panelK=0;titleK=0;got=0;talkUntil=0;mini=null;
+function limpia(){run++;jobs=[];oros=[];porFestejar=null;lluvia=-9;voc=[];letra=null;tarjeta=-9;cartaDe=null;accept=false;bubble=null;stones=[];under=prev=null;endBank=null;startBank=0;parts=[];fly=[];panelK=0;titleK=0;got=0;talkUntil=0;mini=null;
  N.h=0;N.air=false;N.rot=0;N.sx=N.sy=1;N.mode='idle';N.pose='t1';const b=base();N.x=b.x;N.y=b.y-10}
 function cambia(f){if(irisT)return;irisT={s:t,f,hecho:false};snd('plop',.7)}
 function iris(){if(!irisT)return;const l=t-irisT.s;let k=1-cl(l/.32);if(l>=.32){if(!irisT.hecho){irisT.hecho=true;irisT.s=t-.32;try{syn&&syn.cancel()}catch{}hab++;busy=sonando=false;irisT.f()}k=cl((l-.4)/.35);if(l>.75){irisT=null;return}}const M=Math.hypot(W,H)/2+10;x.beginPath();x.rect(0,0,W,H);x.arc(W/2,H/2,M*io(k),0,T,true);x.fillStyle='#5b2a9d';x.fill()}
@@ -46,7 +46,7 @@ function dibujaMenu(){// senderos
   if(save.hechos[j.id])for(let s=0;s<3;s++)star(e.x-34+s*34,e.y+e.r+70,12,0);
   hit(e.x-e.r,e.y-e.r-10,2*e.r,2*e.r+66,()=>irA(i))});
  nuti()}
-function hudMenu(){const a=W-190;x.save();soft(12,4);rr(a,24,162,72,36);x.fillStyle='rgba(255,255,255,.93)';x.fill();x.restore();star(a+42,61,22,0);txt(String(save.stars),a+100,63,42,'#4a3a63');
+function hudMenu(){const a=W-190;x.save();soft(12,4);rr(a,24,162,72,36);x.fillStyle='rgba(255,255,255,.93)';x.fill();x.restore();star(a+42,61,22,0);txt(String(save.stars),a+100,63,42,'#4a3a63');if(save.oro)fichaOro(port?a-134:W-150,port?24:108,save.oro);
  const lista=letraLista()||!!save.nueva,u=lista?1+Math.sin(t*5)*.07:1;x.save();x.translate(150,60);x.scale(u,u);ficha(etiqueta(LT),0,0,76,0,'#2c6fd6');if(lista){x.lineWidth=6;x.strokeStyle='#ffd23c';rr(-41,-37,82,74,18);x.stroke()}x.restore();hit(108,18,84,84,irLetras);
  if(save.regalos.length){x.save();soft(12,4);x.beginPath();x.arc(240,60,36,0,T);x.fillStyle='rgba(255,255,255,.93)';x.fill();x.restore();caja(240,80,.27,0,Math.sin(t*3)*.05);hit(198,18,84,84,irSala)}
  txt('¿A qué jugamos?',W/2,port?160:66,port?68:Math.min(60,W*.05),'#ffd23c','#5b2a9d',16);caps(W/2,H-(port?80:56),port?48:38)}
