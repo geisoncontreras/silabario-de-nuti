@@ -1,5 +1,5 @@
 {
-"version": 1798671746,
+"version": 1798671888,
 "app": 12,
 "archivos": {
 "font/f6.woff2": "d2e6ffd4b134f7ead259ab52c0bb36bb2490e3d70e52b76581ecae3f3377a78c",
@@ -56,7 +56,7 @@
 "img/nuti2-morada.webp": "494b050c3a3545b10274caa09b41c493301e354fafbc56fd5b411aec5ba92017",
 "img/nuti2-roja.webp": "073cb1f7a9da4072c5fd658f29b6bbe073ea6bf9b73a47955addee6e8bf0565a",
 "img/nuti2-verde.webp": "0bc46bf91c463aa94b72978b8059a1abe36c1101dae7c98db9cc1650d4241e1b",
-"img/traje-superheroe.webp": "0ea080cfabce04df1fadffa45ed6a1bc7ae39c83becd3b7780228ca667a83b27",
+"img/traje-superheroe.webp": "5e2a22b863ee2347c699a83a8b5aa258b616425f322abcfdf0f37ef399e73212",
 "img/trajes.webp": "e8e13df1d068a34137503a5f7a9765571f387304760b78f7e92037e4c53b3eb0",
 "index.html": "ee83ea7b133fdec214249789654ad61de8450f749dddd1f91cffc8c71e4d4d70",
 "js/aciertos.js": "a699f8b844185f5a0014cb0639888002c2f4f919ce87a5a9d4e0a18ba0605b9f",
@@ -65,7 +65,7 @@
 "js/menu.js": "61d7737d76c6a6f45ea5f8104c65857e30cb903c5ddba0abd91af27f8b4dc1a4",
 "js/minijuegos.js": "2a3c77065e666c6b193a8758f354e0d4e75c6749ddc32355e37607f66245f29c",
 "js/minijuegos2.js": "01944951107912fbe491354e31b20f9318ed74950f803bfd730a300327259b85",
-"js/personajes.js": "32abd58dbb8c443c3b9585f15ddd33dd10e0298617959e000a40393f03b5a7a9",
+"js/personajes.js": "3ceb46da2bcf9bfc2cc173300a75666aa869504436267bfaa6b8fca5e1fe2ab9",
 "js/regalos.js": "6d757999d91c0dbcfe75af9f4ce7e9a87f9cefcf0a4a769f2e5dbbbb2506bb8a",
 "js/teclado.js": "9bb9f9374f21f0fcde0d5ba2ca3c1ee8dacb02479b5036b5c14745b716e03ba7",
 "js/vozaguda.js": "0f447cc6288339588062305bc347fb9e398cc557006f74dde70f031fafc19f78",

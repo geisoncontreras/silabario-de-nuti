@@ -45,7 +45,7 @@ function hojaDe(p,i){const k=p.id+i;if(!hojas[k]){const m=new Image();m.src=p.im
 // los disfraces de Nuti vienen en la hoja de amigos; ella los tiene en su propia hoja
 const trajes=new Image();['su1','su2','su3','as1','as2','as3'].forEach((n,i)=>AM[n]=i);trajes.src='img/trajes.webp';
 // hojas completas de un traje (herramientas/traje_hoja.py): los cuadros que ya están; lo que falte usa las 3 poses de TRAJES
-const HOJA_TRAJE={superheroe:'j1 j2 j3 j4 j5 j6 c1 c2 c3 c4 c5 c6 t1 t2 t3 t4 t5 t6 p1 p2 p3 p4 p5 p6'};const deTraje={};
+const HOJA_TRAJE={superheroe:'j1 j2 j3 j4 j5 j6 c1 c2 c3 c4 c5 c6 t1 t2 t3 t4 t5 t6 p1 p2 p3 p4 p5 p6 k1 k2 k3 k4'};const deTraje={};
 function cuadroTraje(p){const id=save.traje,l=HOJA_TRAJE[id];if(!l||quien().premios||!puedeUsar(id))return null;let h=deTraje[id];if(!h){h=deTraje[id]={i:{},m:new Image()};l.split(' ').forEach((n,i)=>h.i[n]=i);h.m.src='img/traje-'+id+'.webp'}const i=h.i[p]??h.i[(p||'t1').slice(0,2)];return i===undefined||!ok(h.m)?null:{m:h.m,i}}
 function dibCuadro(q,a,b,h,o){const s=h/340;x.save();x.translate(a,b);x.rotate(o.rot||0);x.scale(s*(o.sx||1),s*(o.sy||1));x.drawImage(q.m,q.i%6*CW,Math.floor(q.i/6)*CH,CW,CH,-AX,-AY,CW,CH);x.restore()}
 function hojaTrajes(id){const p=quien();if(!p.premios)return id==='superheroe'||id==='astronauta'?trajes:amigos;return sheet()}
