@@ -16,7 +16,7 @@ function objetivos(){const o=[];if(irisT)return o;
   else if(mini===Descubre){const l=mini.lay();for(let q=0;q<5;q++)toca('b'+q,l.b(q).x,l.b(q).y,l.z/2);halladas().forEach(w=>{const p=mini.casilla(hallar().indexOf(w));toca('w'+w,p.x,p.y,40)})}
   else if(mini===Encuentra)mini.o.forEach((q,i)=>{const p=mini.pos();if(q.k>.9)o.push({k:q,x:p.x,y:p.y(i),r:p.h/2,w:p.w/2,h:p.h/2,f:()=>{idle=t;mini.baja(p.x,p.y(i))}})});
   else if(mini===Sopa){const g=mini.pos();mini.c.forEach((q,i)=>toca('c'+i,g.x+(i%5)*g.z,g.y+Math.floor(i/5)*g.z,g.z*.42))}
-  else if(mini===Regalo){if(mini.fase==='caja')toca('caja',mini.cx(),mini.piso-90,110);if(mini.b)toca('bola',mini.b.x,mini.b.y,mini.b.r);if(mini.pin)toca('pin',mini.pin.x,mini.piso-100,100);if(!mini.g)mini.ropero().forEach(u=>toca('r'+u.id,u.x,u.y,50))}
+  else if(mini===Regalo){if(mini.fase==='caja')toca('caja',mini.cx(),mini.piso-90,110);if(mini.b)toca('bola',mini.b.x,mini.b.y,mini.b.r);if(mini.j)toca('jug',mini.j.ax??mini.j.x,(mini.j.ay??mini.piso)-90,90);if(!mini.g)mini.repisa().forEach(u=>toca('q'+u.i,u.x,u.y,40));if(mini.pin)toca('pin',mini.pin.x,mini.piso-100,100);if(!mini.g)mini.ropero().forEach(u=>toca('r'+u.id,u.x,u.y,50))}
  }return o}
 const enfocado=o=>foco&&o.find(q=>q.k===foco.k);
 function primero(o){const l=o.filter(q=>!q.hud);return(l.length?l:o).sort((a,b)=>a.x+a.y*.4-b.x-b.y*.4)[0]}

@@ -4,7 +4,7 @@
 // Al activarlo: poner su nombre, pasar lista a true y crear la voz de las frases de FRASES_PERSONAJE (herramientas/voz/frases.cjs).
 const PERSONAJES=[
  {id:'nuti',n:'Nuti',img:'img/nuti2-',lista:true},
- // ella gana peinados en vez de gorras: [archivo, estrellas, color, cómo se dice, puesto en nina-caritas.webp]
+ // ella gana peinados en vez de gorras: [archivo, estrellas que pedía antes, color, cómo se dice, puesto en nina-caritas.webp]
  {id:'nina',n:'Nina',img:'img/nina-',lista:true,alto:480,aguda:1.24,caritas:'img/nina-caritas.webp',gana:'¡Ganaste un peinado nuevo!',premios:[
   ['tomates',0,'#8a45c8','los tomates',0],['coletas',3,'#8a45c8','las coletas',1],['mono',12,'#8a45c8','el moño grande',3],['cola',21,'#8a45c8','la cola alta',4],
   ['flores',30,'#8a45c8','la corona de flores',2],['trenzas',39,'#8a45c8','las trenzas con flores',7],['cintillo',45,'#8a45c8','el cintillo',6],['coletas2',48,'#8a45c8','las coletas largas',5]]}];
@@ -19,20 +19,20 @@ function ponte(i){if(quien().premios)save.pelo=i;else save.cap=i;sueltaHojas(i);
 // los moños y las flores de ella cambian de color: [nombre, estrellas, color con que se pinta, color del texto]
 const COLORES=[['morado',0,null,'#8a45c8'],['rosado',6,'#ff62a8','#d63a86'],['celeste',15,'#5cb0ff','#2c7fd0'],['amarillo',24,'#ffcd3c','#a87400'],['rojo',33,'#ee3e46','#d02a34']];
 // los vestidos se ganan de a uno, con las estrellas de esta lista (mismo orden de colores)
-const VESTIDOS=[9,18,27,36,42],tieneVestido=(i=0)=>!!quien().premios&&save.stars>=VESTIDOS[i];
-let nuevoVestido=-1;
-function ganaVestido(antes){nuevoVestido=VESTIDOS.findIndex(e=>e>antes&&e<=save.stars);if(nuevoVestido<0)return;save.tela=nuevoVestido;save.traje='vestido';hojaVestido();flash=t;snd('bien',1.1);burst(N.x,N.y-330,60);say('¡Ganaste un vestido nuevo!');mem.set(save)}
-if(!(COLORES[save.color]&&COLORES[save.color][1]<=save.stars))save.color=0;
-let nuevoColor=-1;
-function ganaColor(antes){if(!quien().premios)return;nuevoColor=COLORES.findIndex(c=>c[1]>antes&&c[1]<=save.stars);if(nuevoColor<1){ganaVestido(antes);return}save.color=nuevoColor;flash=t;snd('bien',1.1);burst(N.x,N.y-330,60);say('¡Ganaste un color nuevo!');mem.set(save)}
-// el traje de pirata es de Nuti y el vestido es de ella
-const puedeUsar=id=>id==='vestido'?tieneVestido():id!=='pirata'||!quien().premios;
-function textoPremio(nx){const g=quien().premios;if(newCap>0)return g?'¡Ganaste '+g[newCap][3]+'!':'¡Ganaste la gorra '+GORRAS[newCap][0]+'!';if(!g)return nx?'Te faltan '+(nx[1]-save.stars)+' estrellas para la gorra '+nx[0]:'¡Ya tienes todas las gorras!';
- if(nuevoColor>0)return'¡Ganaste el color '+COLORES[nuevoColor][0]+'!';if(nuevoVestido>=0)return'¡Ganaste el vestido '+COLORES[nuevoVestido][0]+'!';
- const q=[...g.map(p=>[p[1],p[3]]),...COLORES.map(c=>[c[1],'el color '+c[0]]),...VESTIDOS.map((e,i)=>[e,'el vestido '+COLORES[i][0]])].filter(p=>p[0]>save.stars).sort((a,b)=>a[0]-b[0])[0];return q?'Te faltan '+(q[0]-save.stars)+' estrellas para '+q[1]:'¡Ya lo ganaste todo!'}
+const VESTIDOS=[9,18,27,36,42],tieneVestido=(i=0)=>!!quien().premios&&ganado('v'+i);
+// Lo ganado por cada personaje (save.gan): g gorra o peinado, c color, v vestido. El número 0 de gorras, peinados y colores viene de regalo.
+// Antes se ganaban con estrellas: quien ya los tenía los conserva.
+if(!save.gan){save.gan={};for(const p of PERSONAJES)save.gan[p.id]=[...(p.premios||GORRAS).map((q,i)=>['g'+i,q[1]]),...(p.premios?[...COLORES.map((q,i)=>['c'+i,q[1]]),...VESTIDOS.map((e,i)=>['v'+i,e])]:[])].filter(q=>q[1]&&q[1]<=save.stars).map(q=>q[0])}
+const ganado=(id,p=quien())=>id==='g0'||id==='c0'||(save.gan[p.id]||[]).includes(id);
+if(!ganado('g'+save.cap,PERSONAJES[0]))save.cap=0;if(!ganado('g'+save.pelo,PERSONAJES[1]))save.pelo=0;
+// lo que falta ganar lleva una cajita: viene en una sorpresa
+const sorpresita=(a,b,r)=>caja(a+r*.5,b+r*.95,r*.0042,0,0);
+if(!(COLORES[save.color]&&ganado('c'+save.color,PERSONAJES[1])))save.color=0;
+// los trajes con `solo` son de Nuti y el vestido es de ella
+const puedeUsar=id=>id==='vestido'?tieneVestido():(g=>!g||!g.solo||g.solo===quien().id)(REGALOS.find(g=>g.id===id));
 // pinta moños y flores: usa una hoja en grises que trae solo esas partes. Guarda los últimos cuadros para no repetir el trabajo
 const pintados=new Map(),grises={};
-if(!(VESTIDOS[save.tela]<=save.stars))save.tela=0;
+if(!ganado('v'+save.tela,PERSONAJES[1]))save.tela=0;
 function pinta(m,a,b,w,h,p,q,pw,ph){tinta(m.src.replace('.webp','-tinte.webp'),COLORES[save.color][2],a,b,w,h,p,q,pw,ph);if(m.vestido)tinta(m.src.replace('.webp','-tela.webp'),COLORES[save.tela][2],a,b,w,h,p,q,pw,ph)}
 function tinta(src,c,a,b,w,h,p,q,pw,ph){if(!c)return;let m=grises[src];if(!m){m=grises[src]=new Image();m.src=src}if(!ok(m))return;const k=src+a+','+b+c;let z=pintados.get(k);
  if(!z){if(pintados.size>=34){const v=pintados.keys().next().value;z=pintados.get(v);pintados.delete(v)}else z=document.createElement('canvas');z.width=w;z.height=h;const g=z.getContext('2d');g.drawImage(m,a,b,w,h,0,0,w,h);g.globalCompositeOperation='multiply';g.fillStyle=c;g.fillRect(0,0,w,h);g.globalCompositeOperation='destination-in';g.drawImage(m,a,b,w,h,0,0,w,h)}
@@ -43,7 +43,12 @@ const hojas={};
 // hoja de movimientos de un personaje con una gorra; se cargan solo cuando hacen falta
 function hojaDe(p,i){const k=p.id+i;if(!hojas[k]){const m=new Image();m.src=p.img+(p.premios||GORRAS)[i][0]+'.webp';m.alto=p.alto;hojas[k]=m}return hojas[k]}
 // los disfraces de Nuti vienen en la hoja de amigos; ella los tiene en su propia hoja
-function hojaTrajes(id){const p=quien();if(!p.premios)return amigos;return sheet()}
+const trajes=new Image();['su1','su2','su3','as1','as2','as3'].forEach((n,i)=>AM[n]=i);trajes.src='img/trajes.webp';
+// hojas completas de un traje (herramientas/traje_hoja.py): los cuadros que ya están; lo que falte usa las 3 poses de TRAJES
+const HOJA_TRAJE={superheroe:'j1 j2 j3 j4 j5 j6 c1 c2 c3 c4 c5 c6 t1 t2 t3 t4 t5 t6 p1 p2 p3 p4 p5 p6'};const deTraje={};
+function cuadroTraje(p){const id=save.traje,l=HOJA_TRAJE[id];if(!l||quien().premios||!puedeUsar(id))return null;let h=deTraje[id];if(!h){h=deTraje[id]={i:{},m:new Image()};l.split(' ').forEach((n,i)=>h.i[n]=i);h.m.src='img/traje-'+id+'.webp'}const i=h.i[p]??h.i[(p||'t1').slice(0,2)];return i===undefined||!ok(h.m)?null:{m:h.m,i}}
+function dibCuadro(q,a,b,h,o){const s=h/340;x.save();x.translate(a,b);x.rotate(o.rot||0);x.scale(s*(o.sx||1),s*(o.sy||1));x.drawImage(q.m,q.i%6*CW,Math.floor(q.i/6)*CH,CW,CH,-AX,-AY,CW,CH);x.restore()}
+function hojaTrajes(id){const p=quien();if(!p.premios)return id==='superheroe'||id==='astronauta'?trajes:amigos;return sheet()}
 // con vestido: una hoja por peinado, de 21 cuadros; los moños y la tela se pintan aparte. Orden de los cuadros en vestido.py
 let ultVestido=null;const vestidas={};
 function hojaVestido(){const n=premios()[puesto()][0];if(!vestidas[n]){const m=new Image();m.alto=480;m.vestido=1;m.src='img/nina-'+n+'-vestido.webp';vestidas[n]=m;for(const z of['-tinte','-tela']){const g=m.src.replace('.webp',z+'.webp');if(!grises[g]){grises[g]=new Image();grises[g].src=g}}}
@@ -83,10 +88,10 @@ function monito(c){x.fillStyle=c;for(const k of[-1,1]){x.beginPath();x.moveTo(0,
 function dibujaTocador(){const e=lugarElla(),d=t-Toca.at,f=d<1.4?partyF(d):null,ves=save.traje==='vestido'&&tieneVestido()&&ok(hojaVestido()),m=ves?hojaVestido():sheet();x.fillStyle='rgba(30,60,10,.2)';x.beginPath();x.ellipse(e.x,e.y,e.h*.25,10,0,0,T);x.fill();
  if(m)dibujaPose(m,ves?'v'+(d<1.4?reverencia(d):d<2.4?3:sonando?CON_VESTIDO[formaBoca().slice(0,2)]??0:t%6<1.4?1:t%6<3?4:0):f?f[0]:t%6<1.2?(t%.5<.25?'s1':'s2'):'t1',e.x,e.y-(f&&!ves?f[1]*40:0),e.h);
  const cx=port?W/2:W*.68,an=port?W-40:Math.min(660,W*.58),g=an/4,r=Math.min(g*.44,port?74:66),r1=Math.min(44,an/6*.43),y0=port?Math.min(H*.56,H-r*4.4-r1*4.9):172;txt('Elige tu peinado',cx,port?H*.105:66,port?60:Math.min(52,W*.045),'#ffd23c','#5b2a9d',15);
- premios().forEach((q,i)=>{const on=save.stars>=q[1],a=cx+(i%4-1.5)*g,b=y0+Math.floor(i/4)*(r*2.26);capIcon(a,b,r,i,on,puesto()===i);if(on)hit(a-r,b-r,2*r,2*r,peloToques[i])});
+ premios().forEach((q,i)=>{const on=ganado('g'+i),a=cx+(i%4-1.5)*g,b=y0+Math.floor(i/4)*(r*2.26);capIcon(a,b,r,i,on,puesto()===i);if(on)hit(a-r,b-r,2*r,2*r,peloToques[i])});
  const y1=y0+r*3.42+r1+14,y2=y1+r1*2.3;fichas(cx,y1,r1,an/6,save.color,monito,colorToques,true);
  fichas(cx,y2,r1,an/6,ves?save.tela:-1,vestidito,telaToques);
  if(tieneVestido()){const a=cx-2.5*an/6;redonda(a,y2,r1,true,!ves);x.save();x.translate(a,y2);x.strokeStyle='#b9a9cf';x.lineWidth=7;x.lineCap='round';x.beginPath();x.arc(0,0,17,0,T);x.moveTo(-12,12);x.lineTo(12,-12);x.stroke();x.restore();hit(a-r1,y2-r1,2*r1,2*r1,sinTela)}}
 function redonda(a,b,r,on,sel){x.save();soft(8,4);x.beginPath();x.arc(a,b,r,0,T);x.fillStyle=on?'#fff':'rgba(255,255,255,.72)';x.fill();x.restore();if(sel){x.lineWidth=6;x.strokeStyle='#ffd23c';x.beginPath();x.arc(a,b,r,0,T);x.stroke()}}
-function fichas(cx,y,r,g,sel,dib,toca){COLORES.forEach((c,i)=>{const v=dib===vestidito,pide=v?VESTIDOS[i]:c[1],on=save.stars>=pide;if(v&&!on&&i&&save.stars<VESTIDOS[i-1])return;const a=cx+(i-(v?1.5:2))*g;redonda(a,y,r,on,sel===i);x.save();x.translate(a,y);x.scale(r/46,r/46);x.globalAlpha=on?1:.35;dib(c[2]||'#a05ad8');x.restore();if(!on){star(a-14,y+r*.6,11,0);txt(String(pide),a+10,y+r*.6+1,24,'#4a3a63','#fff',6)}else hit(a-r,y-r,2*r,2*r,toca[i])})}
+function fichas(cx,y,r,g,sel,dib,toca){COLORES.forEach((c,i)=>{const v=dib===vestidito,on=ganado((v?'v':'c')+i);if(v&&!on&&i&&!ganado('v'+(i-1)))return;const a=cx+(i-(v?1.5:2))*g;redonda(a,y,r,on,sel===i);x.save();x.translate(a,y);x.scale(r/46,r/46);x.globalAlpha=on?1:.35;dib(c[2]||'#a05ad8');x.restore();if(!on)sorpresita(a,y,r);else hit(a-r,y-r,2*r,2*r,toca[i])})}
 function botonTocador(){if(!quien().premios)return;const a=port?420:W-330,b=60;x.save();soft(12,4);x.beginPath();x.arc(a,b,36,0,T);x.fillStyle='#fff';x.fill();x.restore();x.save();x.translate(a,b);x.scale(.8,.8);x.rotate(Math.sin(t*3)*.06);monito(COLORES[save.color|0][2]||'#a05ad8');x.restore();hit(a-42,18,84,84,irTocador)}
