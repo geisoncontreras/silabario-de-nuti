@@ -14,7 +14,7 @@ canvas{display:block;width:100vw;height:100vh;height:100dvh;touch-action:none;us
 <script>
 "use strict";
 let SILABAS=[],LT=null; // letra elegida: ver js/letras.js
-const VOCALES=['a','e','i','o','u'],COLV=['#ef5b5b','#2c8cec','#f2a516','#3ab046','#a04fd6'];
+const VOCALES=['a','e','i','o','u'],TOCA=l=>`Toca la letra ${l}. La ${l}, de ${{a:'avión',e:'elefante',i:'iguana',o:'oso',u:'uva'}[l]}.`,COLV=['#ef5b5b','#2c8cec','#f2a516','#3ab046','#a04fd6'];
 const BOCA={a:'t2',e:'t3',i:'t4',o:'t5',u:'t6'};
 const GORRAS=[['morada',0,'#8a45c8'],['roja',3,'#e23034'],['verde',6,'#3ab046'],['azul',10,'#2c8cec'],['dorada',15,'#f5c020']];
 const OPCIONES=[2,2,3,3,4,4]; // piedras en cada ronda
@@ -116,7 +116,7 @@ async function ask(){target=queue[round];let n=OPCIONES[round];if(!port&&W<1200)
  stones.forEach((s,i)=>{wait(i*.13).then(()=>{snd('plop',.85+i*.12);return tw(.5,k=>s.k=back(k))})});await wait(.55+n*.13);
  showSyl=round<2||!heard||save.mute;under&&(under.s='');pide()}
 function pide(){bubble={a:'Toca la piedra que dice ',s:target,z:'',at:t};say('Toca la piedra que dice '+target,target);accept=true;idle=t;mode='play'}
-function repite(){if(!accept)return;if(mode==='mini'){mini.repite();idle=t;return}if(mode==='sil'){say('Toca cada una y escucha');idle=t;return}snd('toque');bubble.at=t-.2;say((mode==='voc'?'Toca la letra ':'Toca la piedra que dice ')+target,target);idle=t}
+function repite(){if(!accept)return;if(mode==='mini'){mini.repite();idle=t;return}if(mode==='sil'){say('Toca cada una y escucha');idle=t;return}snd('toque');bubble.at=t-.2;say(mode==='voc'?TOCA(target):'Toca la piedra que dice '+target,target);idle=t}
 async function elige(s){if(!accept||s.k<.9)return;audio();accept=false;snd('toque');s.tap=t;if(s.s!==target){misses++;falla();s.bad=t;bubble=null;snd('casi');if(round+2<queue.length&&queue[round+1]!==target)queue[round+2]=target;
   await corrige(s.s);await baraja(stones,q=>q.i,(q,j)=>{q.i=j;Object.assign(q,slot(j,q.n))});pide();return}
  mode='jump';bubble=null;s.glow=t;s.moving=true;await hop(()=>[s.x,s.y-26],0,port?260:215);s.land=t;snd('agua');splash(s.x,s.y+40);squash();
@@ -132,7 +132,7 @@ function vpos(i){const b=base();if(port)return[[490,.575],[620,.68],[430,.72],[5
 async function repaso(){limpia();empiezaOro();mode='voc';voc=VOCALES.map((s,i)=>({s,i,k:0,...vpos(i)}));bubble={a:'Repasemos las vocales',s:'',z:'',at:t};say('Repasemos las vocales');await voice(1.9);bubble=null;
  for(const v of voc){snd('plop',.85+v.i*.12);tw(.45,k=>v.k=back(k));say(v.s,v.s);v.glow=t;await voice(1.0)}
  vq=mix(VOCALES);await wait(.2);pideV()}
-function pideV(){target=vq[0];showSyl=vq.length>3||!heard||save.mute;bubble={a:'Toca la letra ',s:target,z:'',at:t};say('Toca la letra '+target,target);accept=true;idle=t;N.mode='idle'}
+function pideV(){target=vq[0];showSyl=vq.length>3||!heard||save.mute;bubble={a:'Toca la letra ',s:target,z:'',at:t};say(TOCA(target),target);accept=true;idle=t;N.mode='idle'}
 async function eligeV(v){if(mode==='sil')return oye(v);accept=false;v.tap=t;bubble=null;if(v.s!==target){snd('casi');v.bad=t;falla();await corrige(v.s);await baraja(voc.filter(q=>q.k>.5),q=>q.p??q.i,(q,j)=>{q.p=j;Object.assign(q,vpos(j))});pideV();return}
  const otra=fallo&&!v.rep&&vq.length>1;
  v.glow=t;snd('bien');say(v.s,v.s);await wait(.55);snd('plop',1.3);burst(v.x,v.y,26);vq.shift();if(otra){v.rep=1;vq.push(v.s)}else v.k=0;acierta(v.x,v.y);N.mode='set';N.pose='p6';await voice(.7);N.mode='idle';await festejo();if(vq.length)pideV();else{bubble={a:'¡Muy bien!',s:'',z:'',at:t};say('¡Muy bien!');N.mode='party';N.since=t;snd('fiesta');burst(N.x,N.y-320,50);await wait(1.42);N.mode='idle';await voice(.4);presenta()}}
