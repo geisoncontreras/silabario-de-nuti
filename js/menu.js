@@ -18,7 +18,7 @@ function cambia(f){if(irisT)return;irisT={s:t,f,hecho:false};snd('plop',.7)}
 function iris(){if(!irisT)return;const l=t-irisT.s;let k=1-cl(l/.32);if(l>=.32){if(!irisT.hecho){irisT.hecho=true;irisT.s=t-.32;try{syn&&syn.cancel()}catch{}hab++;busy=sonando=false;irisT.f()}k=cl((l-.4)/.35);if(l>.75){irisT=null;return}}const M=Math.hypot(W,H)/2+10;x.beginPath();x.rect(0,0,W,H);x.arc(W/2,H/2,M*io(k),0,T,true);x.fillStyle='#5b2a9d';x.fill()}
 function homeBtn(){x.save();soft(12,4);x.beginPath();x.arc(150,60,36,0,T);x.fillStyle='rgba(255,255,255,.93)';x.fill();x.restore();x.fillStyle='#4a3a63';x.beginPath();x.moveTo(150,40);x.lineTo(171,59);x.lineTo(165,59);x.lineTo(165,77);x.lineTo(155,77);x.lineTo(155,65);x.lineTo(145,65);x.lineTo(145,77);x.lineTo(135,77);x.lineTo(135,59);x.lineTo(129,59);x.closePath();x.fill();hit(108,18,84,84,()=>cambia(menu))}
 // ---------- introducción ----------
-async function hola(){if(saludado){cambia(menu);return}saludado=true;limpia();mode='hola';N.pose='t1';await show(['t1w7','w7','w7w8','w8','w8c1'],.05);N.mode='set';N.pose='s2';tw(1.9,k=>N.rot=Math.sin(k*T*2.5)*.05).then(()=>N.rot=0);bubble={a:'¡Hola! Soy Nuti',s:'',z:'',at:t};say('¡Hola! Soy Nuti.');burst(N.x,N.y-320,30);snd('bien');await voice(1.95);await show(['c1','w8c1','w8','w7','t1w7'],.06);N.mode='idle';
+async function hola(){if(saludado){cambia(menu);return}saludado=true;limpia();mode='hola';N.pose='t1';await show(['t1w7','w7','w7w8','w8','w8c1'],.05);N.mode='set';N.pose='s2';tw(1.9,k=>N.rot=Math.sin(k*T*2.5)*.05).then(()=>N.rot=0);bubble={a:'¡Hola! Soy '+quien().n,s:'',z:'',at:t};say('¡Hola! Soy '+quien().n+'.');burst(N.x,N.y-320,30);snd('bien');await voice(1.95);await show(['c1','w8c1','w8','w7','t1w7'],.06);N.mode='idle';
  tarjeta=t;snd('plop',.8);bubble={a:'Hoy aprenderemos '+seEscribe(LT),s:'',z:'',at:t};say('Hoy aprenderemos '+seLlama(LT)+'.');N.mode='idle';await voice(2.3);tarjeta=-9;bubble={a:'¿A qué jugamos?',s:'',z:'',at:t};say('¿A qué jugamos?');N.mode='set';N.pose='p5';await voice(1.5);cambia(menu)}
 // ---------- menú ----------
 let menuEn=0,yendo=false;
@@ -49,14 +49,14 @@ function dibujaMenu(){// senderos
 function hudMenu(){const a=W-190;x.save();soft(12,4);rr(a,24,162,72,36);x.fillStyle='rgba(255,255,255,.93)';x.fill();x.restore();star(a+42,61,22,0);txt(String(save.stars),a+100,63,42,'#4a3a63');if(save.oro)fichaOro(port?a-134:W-150,port?24:108,save.oro);
  const lista=letraLista()||!!save.nueva,u=lista?1+Math.sin(t*5)*.07:1;x.save();x.translate(150,60);x.scale(u,u);ficha(etiqueta(LT),0,0,76,0,'#2c6fd6');if(lista){x.lineWidth=6;x.strokeStyle='#ffd23c';rr(-41,-37,82,74,18);x.stroke()}x.restore();hit(108,18,84,84,irLetras);
  if(save.regalos.length){x.save();soft(12,4);x.beginPath();x.arc(240,60,36,0,T);x.fillStyle='rgba(255,255,255,.93)';x.fill();x.restore();caja(240,80,.27,0,Math.sin(t*3)*.05);hit(198,18,84,84,irSala)}
- txt('¿A qué jugamos?',W/2,port?160:66,port?68:Math.min(60,W*.05),'#ffd23c','#5b2a9d',16);caps(W/2,H-(port?80:56),port?48:38)}
+ txt('¿A qué jugamos?',W/2,port?160:66,port?68:Math.min(60,W*.05),'#ffd23c','#5b2a9d',16);caps(W/2,H-(port?80:56),port?48:38);botonQuien();botonTocador()}
 // ---------- premio ----------
 function premio(id){limpia();const b=base();mode='end';endBank={x:0,stand:0};startBank=-2000;place();N.y=b.y-10;festeja(id)}
 async function festeja(id){mode='end';got=3;place();N.mode='party';N.since=t;snd('fiesta');burst(N.x,N.y-330,90);ultimo=juegos().findIndex(j=>j.id===id);save.hechos[id]=1;const abre=abreLetra();const antes=save.stars;save.stars+=3;mem.set(save);
- newCap=GORRAS.findIndex(g=>g[1]>antes&&g[1]<=save.stars);say('¡Muy bien! ¡Lo logramos!');await voice(1.45);
- if(newCap>0){const m=cap(newCap);await new Promise(r=>{if(ok(m))r();else{m.onload=m.onerror=r;setTimeout(r,4000)}});save.cap=newCap;flash=t;snd('bien',1.1);burst(N.x,N.y-330,60);say('¡Ganaste una gorra nueva!');mem.set(save)}
- if(abre){if(newCap>0)await voice(1.6);cartaDe=LETRAS[abre];tarjeta=t;flash=t;snd('fiesta');burst(port?W*.66:W*.30,H*.6,50);say(seAbre(cartaDe,seLlama(cartaDe)));await voice(2.35);cartaDe=null}
- const rg=tocaRegalo();if(rg){await voice(abre?.2:newCap>0?1.6:.5);cambia(()=>abreRegalo(rg));return}
+ nuevoColor=nuevoVestido=-1;newCap=premios().findIndex(g=>g[1]>antes&&g[1]<=save.stars);say('¡Muy bien! ¡Lo logramos!');await voice(1.45);
+ if(newCap>0){const m=cap(newCap);await new Promise(r=>{if(ok(m))r();else{m.onload=m.onerror=r;setTimeout(r,4000)}});ponte(newCap);flash=t;snd('bien',1.1);burst(N.x,N.y-330,60);say(quien().gana||'¡Ganaste una gorra nueva!');mem.set(save)}else ganaColor(antes);
+ if(abre){if(newCap>0||nuevoColor>0||nuevoVestido>=0)await voice(1.6);cartaDe=LETRAS[abre];tarjeta=t;flash=t;snd('fiesta');burst(port?W*.66:W*.30,H*.6,50);say(seAbre(cartaDe,seLlama(cartaDe)));await voice(2.35);cartaDe=null}
+ const rg=tocaRegalo();if(rg){await voice(abre?.2:newCap>0||nuevoColor>0||nuevoVestido>=0?1.6:.5);cambia(()=>abreRegalo(rg));return}
  if(under)tw(.5,k=>under.k=1-io(k));tw(.5,k=>panelK=k);await wait(2.1);N.mode='set';N.pose='c6'}
 // abre la letra que sigue cuando la última abierta junta ABRE juegos distintos
 function abreLetra(){const i=ORDEN.indexOf(save.abierta);if(i>=ORDEN.length-1||juegosDe(save.abierta)<ABRE)return null;save.nueva=save.abierta=ORDEN[i+1];return save.nueva}

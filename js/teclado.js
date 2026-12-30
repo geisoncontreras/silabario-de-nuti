@@ -32,7 +32,7 @@ const escribiendo=()=>mode==='mini'&&mini===Escribe;
 // Escribe la P con teclas: al mantener una flecha o Enter, el lápiz avanza por el trazo
 function trazaTeclas(d){if(!trazando||!escribiendo()||!accept)return;const s=mini.l[mini.j];if(!s)return;const c=mini.centro();mini.acum=(mini.acum||0)+d*s.length/1.9;const n=Math.floor(mini.acum);if(n<1)return;mini.acum-=n;const p=s[Math.min(s.length-1,mini.i+n)],j=mini.j;idle=t;mini.on=true;const viejo=mini.i;mini.mueve(c.x+p[0]*c.s,c.y+p[1]*c.s);if(mini.j===j&&mini.i===viejo)mini.i=Math.min(s.length-3,viejo+1);if(mini.j!==j)trazando=0}
 // Volver: tecla Esc y botón atrás de Android. Devuelve false cuando ya no queda dónde volver.
-function atras(){if(irisT)return true;if(mode==='load'||mode==='title'||mode==='intro'||mode==='menu')return false;cambia(menu);return true}
+function atras(){if(irisT)return true;if(mode==='load'||mode==='title'||mode==='intro'||mode==='menu'||mode==='quien'&&Quien.sigue!==menu)return false;cambia(menu);return true}
 window.atras=atras;
 const FLECHA={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
 addEventListener('keydown',e=>{if(e.ctrlKey||e.altKey||e.metaKey)return;const f=FLECHA[e.key];

@@ -5,11 +5,11 @@ const REGALOS=[
  {id:'pelota',s:['pe','lo','ta'],desde:1,pide:'Toca la pelota'},
  {id:'pinguino',w:'pingüino',s:['pin','güi','no'],desde:3,pide:'Toca al pingüino'},
  {id:'poncho',s:['pon','cho'],desde:5,pide:'¡Mira mi poncho!',traje:1},
- {id:'pirata',s:['pi','ra','ta'],desde:7,pide:'¡Soy Nuti pirata!',traje:1}];
-const TRAJES={poncho:['po1','po2','po3'],pirata:['pt1','pt2','pt3']};if(save.traje&&!save.regalos?.includes(save.traje))save.traje=null;
+ {id:'pirata',s:['pi','ra','ta'],desde:7,get pide(){return'¡Soy '+quien().n+' pirata!'},traje:1}];
+const TRAJES={poncho:['po1','po2','po3'],pirata:['pt1','pt2','pt3']};if(save.traje&&save.traje!=='vestido'&&!save.regalos?.includes(save.traje))save.traje=null;
 if(!Array.isArray(save.regalos))save.regalos=[];
 const tiene=id=>save.regalos.includes(id),palabraDe=g=>g.w||g.id;
-const tocaRegalo=()=>{const n=ORDEN.reduce((s,k)=>s+Object.keys(save.letras[k]).length,0);return REGALOS.find(g=>!tiene(g.id)&&n>=g.desde)};
+const tocaRegalo=()=>{const n=ORDEN.reduce((s,k)=>s+Object.keys(save.letras[k]).length,0);return REGALOS.find(g=>!tiene(g.id)&&n>=g.desde&&puedeUsar(g.id))};
 // ---------- dibujos ----------
 function dibPelota(a,b,r,rot){if(!ok(amigos))return;const i=AM.bola,s=r/150;x.save();x.translate(a,b);x.rotate(rot);x.scale(s,s);x.drawImage(amigos,i%6*CW,Math.floor(i/6)*CH,CW,CH,-CW/2,-CH/2,CW,CH);x.restore()}
 // (a,b) son los pies; h la altura; baila: false quieto, true bailando
@@ -37,7 +37,7 @@ const Regalo={sinHud:true,
   if(!this.g){const u=this.ropero().find(u=>cerca(a,b,u,50));if(u){save.traje=u.id;mem.set(save);snd('plop',1.2);if(u.id)say('¡'+u.id+'!');N.mode='party';N.since=t;wait(1.4).then(()=>N.mode='idle');return}}
   if(Math.abs(a-N.x)<90&&b>N.y-290&&b<N.y+10&&N.mode==='idle'){this.usado=true;N.mode='party';N.since=t;snd('bien',1.1);wait(.72).then(()=>N.mode='idle')}},
  // ropero: gorra de siempre, poncho y pirata
- ropero(){const l=REGALOS.filter(g=>g.traje&&tiene(g.id));if(!l.length)return[];return[{id:null},...l].map((g,i,m)=>({id:g.id,x:W/2+(i-(m.length-1)/2)*124,y:port?H*.80:H-62}))},
+ ropero(){const l=REGALOS.filter(g=>g.traje&&tiene(g.id)&&puedeUsar(g.id));if(!l.length)return[];return[{id:null},...l].map((g,i,m)=>({id:g.id,x:W/2+(i-(m.length-1)/2)*124,y:port?H*.80:H-62}))},
  fisica(){const o=this.b,d=Math.min(.033,t-(this.ta||t));this.ta=t;if(!o||!d)return;o.vy+=1700*d;o.x+=o.vx*d;o.y+=o.vy*d;o.rot+=o.vx*d/o.r;const f=this.piso-o.r;if(o.y>f){o.y=f;if(o.vy>120){if(o.vy>260)snd('paso',.6,cl(o.vy/1100,.2,1));o.ap=t;o.vy*=-.72}else o.vy=0;o.vx*=.93}if(o.x<o.r){o.x=o.r;o.vx=Math.abs(o.vx)*.85}if(o.x>W-o.r){o.x=W-o.r;o.vx=-Math.abs(o.vx)*.85}
   // Nuti cabecea la pelota cuando le llega
   if(this.fase==='juego'&&t-o.tq>.9&&Math.abs(o.x-N.x)<o.r+62&&o.y>N.y-330){o.tq=t;const m=N.x<W/2?1:-1;o.vx=m*(260+Math.random()*160);o.vy=-880;snd('plop',1.1);if(N.mode!=='party'){N.mode='party';N.since=t;wait(.72).then(()=>N.mode='idle')}}
@@ -46,12 +46,12 @@ const Regalo={sinHud:true,
  dibuja(){this.fisica();const c=this.cx();if(this.g&&this.fase!=='juego'&&(this.cajaK??1)>0){x.save();x.globalAlpha=this.cajaK??1;if(this.ab>0){const q=x.createRadialGradient(c,this.piso-140,0,c,this.piso-140,330);q.addColorStop(0,`rgba(255,240,150,${.85*this.ab})`);q.addColorStop(1,'rgba(255,240,150,0)');x.fillStyle=q;x.beginPath();x.arc(c,this.piso-140,330,0,T);x.fill()}caja(c,L(-200,this.piso,this.caida),1.05+Math.sin(t*4)*.015,this.ab,(this.tb||0)+(this.fase==='caja'&&t%2.2<.4?Math.sin(t*30)*.03:0));x.restore()}
   if(this.pin){const p=this.pin,b=t-p.b<2.8;dibPinguino(p.x,this.piso-(p.sube||0),port?215:225,b);if(b&&Math.floor(t*3)!==this.nn){this.nn=Math.floor(t*3);parts.push({k:'n',s:t,x:p.x+(Math.random()-.5)*150,y:this.piso-230,d:1.2})}}
   if(this.b){const o=this.b,al=cl((this.piso-o.y)/600);x.fillStyle=`rgba(30,60,10,${.28*(1-al)})`;x.beginPath();x.ellipse(o.x,this.piso+2,o.r*(1-al*.5),9*(1-al*.5),0,0,T);x.fill();const ap=t-(o.ap||-9)<.1?.88:1;x.save();x.translate(o.x,this.piso);x.scale(2-ap,ap);x.translate(-o.x,-this.piso);dibPelota(o.x,o.y,o.r,o.rot);x.restore()}
-  if(!this.g)this.ropero().forEach(u=>{const on=(save.traje||null)===u.id;x.save();soft(10,5);x.beginPath();x.arc(u.x,u.y,52,0,T);x.fillStyle='#fff';x.fill();x.restore();x.save();x.beginPath();x.arc(u.x,u.y,47,0,T);x.clip();if(u.id)amigo(TRAJES[u.id][0],u.x,u.y+66,122);else spr('t1',u.x,u.y+66,122,{still:true});x.restore();x.lineWidth=7;x.strokeStyle=on?'#ffd23c':'#e6ddf2';x.beginPath();x.arc(u.x,u.y,50,0,T);x.stroke()});
+  if(!this.g)this.ropero().forEach(u=>{const on=(save.traje&&puedeUsar(save.traje)?save.traje:null)===u.id;x.save();soft(10,5);x.beginPath();x.arc(u.x,u.y,52,0,T);x.fillStyle='#fff';x.fill();x.restore();x.save();x.beginPath();x.arc(u.x,u.y,47,0,T);x.clip();if(u.id)amigo(TRAJES[u.id][0],u.x,u.y+66,122,{},hojaTrajes(u.id));else spr('t1',u.x,u.y+66,122,{still:true});x.restore();x.lineWidth=7;x.strokeStyle=on?'#ffd23c':'#e6ddf2';x.beginPath();x.arc(u.x,u.y,50,0,T);x.stroke()});
   if(this.g)tarjetaPalabra(this.g,port?W/2:W*.62,port?225:120,this.kp)}};
 function abreRegalo(g){limpia();mode='mini';mini=Regalo;Regalo.fin=Regalo.usado=false;Regalo.cajaK=1;Regalo.abre(g)}
 function salaRegalos(){limpia();mode='mini';mini=Regalo;Regalo.fin=true;Regalo.usado=true;Regalo.sala()}
 // después del regalo se vuelve a la pantalla de premio
-function trasRegalo(){if(!Regalo.g){menu();return}limpia();const b=base();mode='end';endBank={x:0,stand:0};startBank=-2000;place();N.y=b.y-10;got=3;newCap=-1;N.mode='set';N.pose='c6';panelK=1;N.since=t}
+function trasRegalo(){if(!Regalo.g){menu();return}limpia();const b=base();mode='end';endBank={x:0,stand:0};startBank=-2000;place();N.y=b.y-10;got=3;newCap=nuevoColor=nuevoVestido=-1;N.mode='set';N.pose='c6';panelK=1;N.since=t}
 const salirRegalo=()=>cambia(trasRegalo),irSala=()=>cambia(salaRegalos);
 // el pingüino acompaña a Nuti en el mapa y en los juegos
 function acompana(){if(!tiene('pinguino')||mode==='mini'&&mini===Regalo)return;if(mode==='menu'){const e=est(menuEn);if(!N.air)dibPinguino(cl(N.x+(N.x>W*.8?-72:72),45,W-45),e.y-e.r+30,92,N.mode==='party');return}
