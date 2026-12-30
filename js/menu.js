@@ -31,7 +31,7 @@ let negado=null;
 function primeroEste(i){negado={i,s:t};snd('plop',.7);say('¡Primero juega este!')}
 function est(i){if(port){const f=Math.floor(i/3),c=f%2?2-i%3:i%3;return{x:130+c*230,y:H*(.315+f*.2)+(c===1?H*.028:0),r:H<1200?70:80}}return{x:L(W*.07,W*.93,i/(juegos().length-1)),y:i%2?H*.67:H*.422,r:Math.min(78,W*.053)}}
 function ponMenu(){const e=est(menuEn);N.x=e.x;N.y=e.y-e.r+14;N.h=port?H<1200?130:165:160}
-async function menu(){limpia();mode='menu';yendo=false;const mio=run;menuEn=ultimo<0?0:ultimo;ponMenu();const r=recomendado();if(r!==menuEn){await wait(.8);if(yendo||run!==mio)return;const e=est(r);menuEn=r;await hop(()=>[est(r).x,est(r).y-est(r).r+14],0,130);squash();snd('paso');N.mode='idle'}}
+async function menu(){if(Nov.q==='listo'&&NutiApp.aplica){Nov.q='aplicando';limpia();mode='load';NutiApp.aplica(true);return}limpia();mode='menu';yendo=false;const mio=run;menuEn=ultimo<0?0:ultimo;ponMenu();const r=recomendado();if(r!==menuEn){await wait(.8);if(yendo||run!==mio)return;const e=est(r);menuEn=r;await hop(()=>[est(r).x,est(r).y-est(r).r+14],0,130);squash();snd('paso');N.mode='idle'}}
 async function irA(i){if(yendo||irisT)return;if(!libre(i)){primeroEste(i);return}yendo=true;audio();run++;jobs=[];N.air=false;N.rot=0;N.sx=N.sy=1;const jg=juegos()[i];say(jg.n);const e=est(i);if(menuEn!==i||Math.abs(N.x-e.x)>4){menuEn=i;await hop(e.x,e.y-e.r+14,130);squash()}N.mode='set';N.pose='p6';snd('bien');await voice(.45);ultimo=i;cambia(jg.ir)}
 function icono(id,a,b,r){x.save();x.translate(a,b);x.scale(r/84,r/84);
  if(id==='aprende'){txt('a e i',0,-20,46,'#fff','rgba(60,35,95,.6)',9);cabe(SILABAS[0],0,30,58,92,'#ffe36b','rgba(60,35,95,.7)',10)}
