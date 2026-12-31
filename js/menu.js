@@ -55,13 +55,13 @@ function dibujaMenu(){// senderos
 const vaNuevaMenu=()=>{if(irisT||yendo)return;yendo=true;run++;jobs=[];const k=save.nueva;snd('bien');say(mayus(seLlama(LETRAS[k])));cambia(()=>entraLetra(k))};
 function hudMenu(){const a=W-190;x.save();soft(12,4);rr(a,24,162,72,36);x.fillStyle='rgba(255,255,255,.93)';x.fill();x.restore();star(a+42,61,22,0);txt(String(save.stars),a+100,63,42,'#4a3a63');if(save.oro)fichaOro(port?a-134:W-150,port?24:108,save.oro);
  const lista=letraLista()||!!save.nueva,u=lista?1+Math.sin(t*5)*.07:1;x.save();x.translate(150,60);x.scale(u,u);ficha(etiqueta(LT),0,0,76,0,'#2c6fd6');if(lista){x.lineWidth=6;x.strokeStyle='#ffd23c';rr(-41,-37,82,74,18);x.stroke()}x.restore();hit(108,18,84,84,irLetras);
- if(save.regalos.length){x.save();soft(12,4);x.beginPath();x.arc(240,60,36,0,T);x.fillStyle='rgba(255,255,255,.93)';x.fill();x.restore();caja(240,80,.27,0,Math.sin(t*3)*.05);hit(198,18,84,84,irSala)}
+ if(save.regalos.length){x.save();soft(12,4);x.beginPath();x.arc(240,60,36,0,T);x.fillStyle='rgba(255,255,255,.93)';x.fill();x.restore();caja(240,80,.27,0,salaAbierta()?Math.sin(t*3)*.05:0);if(!salaAbierta())candado(264,84,13);hit(198,18,84,84,pideSala)}
  if(save.nueva){// letra nueva esperando: se toca y se va a ella
   const y=port?178:80,q=1+Math.sin(t*4)*.05,z=port?112:92,f=vaNuevaMenu;ficha(etiqueta(LETRAS[save.nueva]),W/2,y,z*q,Math.sin(t*3)*.05,'#35b45a');x.lineWidth=7;x.strokeStyle='#ffd23c';x.beginPath();x.arc(W/2,y,z*q*.72,0,T);x.stroke();for(const s of[-1,1])star(W/2+s*z*.95,y+Math.sin(t*4+s)*6,16,Math.sin(t*2)*.2);hit(W/2-z*.8,y-z*.8,z*1.6,z*1.6,f)}
- else txt('¿A qué jugamos?',W/2,port?160:66,port?68:Math.min(60,W*.05),'#ffd23c','#5b2a9d',16);caps(W/2,H-(port?80:56),port?48:38);botonQuien();botonTocador()}
+ else txt('¿A qué jugamos?',W/2,port?160:66,port?68:Math.min(60,W*.05),'#ffd23c','#5b2a9d',16);caps(W/2,H-(port?80:56),port?48:38);botonQuien();botonTocador();dibujaFaltaSala()}
 // ---------- premio ----------
 function premio(id){limpia();const b=base();mode='end';endBank={x:0,stand:0};startBank=-2000;place();N.y=b.y-10;festeja(id)}
-async function festeja(id){mode='end';got=3;place();N.mode='party';N.since=t;snd('fiesta');burst(N.x,N.y-330,90);ultimo=juegos().findIndex(j=>j.id===id);save.hechos[id]=1;const abre=abreLetra();save.stars+=3;mem.set(save);
+async function festeja(id){mode='end';got=3;place();N.mode='party';N.since=t;snd('fiesta');burst(N.x,N.y-330,90);ultimo=juegos().findIndex(j=>j.id===id);save.hechos[id]=1;save.sala=SALA;const abre=abreLetra();save.stars+=3;mem.set(save);
  say('¡Muy bien! ¡Lo logramos!');await voice(1.45);
  if(abre){porDecidir=abre;cartaDe=LETRAS[abre];tarjeta=t;flash=t;snd('fiesta');burst(port?W*.66:W*.30,H*.6,50);say(seAbre(cartaDe,seLlama(cartaDe)));await voice(2.35);cartaDe=null}
  const rg=tocaRegalo();if(rg){await voice(abre?.2:.5);cambia(()=>abreRegalo(rg));return}

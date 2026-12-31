@@ -46,12 +46,12 @@ function tarjetaPalabra(g,cx,y,k){if(k<=0)return;const z=port?76:80;x.font=`700 
 // ---------- escena ----------
 const DURA=[5,4.5,4.6,3,2.6,4.2];
 const Regalo={sinHud:true,
- prepara(){startBank=W+60-base().x-135;this.b=null;this.pin=null;this.j=null;this.notas=0;this.sil=-1;this.kp=0;const b=base();N.x=port?170:W*.24;N.y=b.y-10;this.piso=b.y-10},
+ prepara(){this.inv=0;this.tr=0;this.nq=-1;this.queda=SALA;startBank=W+60-base().x-135;this.b=null;this.pin=null;this.j=null;this.notas=0;this.sil=-1;this.kp=0;const b=base();N.x=port?170:W*.24;N.y=b.y-10;this.piso=b.y-10},
  place(){this.piso=base().y-10;startBank=W+60-base().x-135;N.x=port?170:W*.24;N.y=this.piso},
  // abre una sorpresa nueva
  async abre(g){this.prepara();this.g=g;this.fase='caja';this.ab=0;this.caida=0;const c=this.cx();N.pose='t1';snd('salto',.8);await tw(.55,k=>this.caida=k*k);snd('paso',.7,1);burst(c,this.piso,10);N.mode='set';N.pose='p5';globoTexto('¡Una sorpresa! Toca el regalo','','¡Una sorpresa! Toca el regalo');accept=true},
  // sala de juegos con todo lo ganado
- sala(){this.prepara();this.g=null;this.fase='juego';accept=true;if(tiene('pelota'))this.suelta(port?470:W*.66,this.piso-330,0);if(tiene('pinguino'))this.pin={x:port?560:W*.78,b:-9};const l=this.repisa();if(l.length)this.saca(l[l.length-1].i);globoTexto('¡A jugar!','','¡A jugar!');wait(2.4).then(()=>bubble=null)},
+ sala(){this.prepara();this.queda=save.sala??SALA;this.g=null;this.fase='juego';accept=true;if(tiene('pelota'))this.suelta(port?470:W*.66,this.piso-330,0);if(tiene('pinguino'))this.pin={x:port?560:W*.78,b:-9};const l=this.repisa();if(l.length)this.saca(l[l.length-1].i);globoTexto('¡A jugar!','','¡A jugar!');wait(2.4).then(()=>bubble=null)},
  cx(){return port?W*.64:W*.6},
  // juguetes ganados: arriba, se toca uno y sale a jugar
  repisa(){const l=REGALOS.filter(g=>g.jug!=null&&tiene(g.id));return l.map((g,n)=>({g,i:g.jug,x:W/2+(n-(l.length-1)/2)*(port?106:92),y:port?172:60}))},
@@ -96,7 +96,22 @@ const Regalo={sinHud:true,
   if(this.b){const o=this.b,al=cl((this.piso-o.y)/600);x.fillStyle=`rgba(30,60,10,${.28*(1-al)})`;x.beginPath();x.ellipse(o.x,this.piso+2,o.r*(1-al*.5),9*(1-al*.5),0,0,T);x.fill();const ap=t-(o.ap||-9)<.1?.88:1;x.save();x.translate(o.x,this.piso);x.scale(2-ap,ap);x.translate(-o.x,-this.piso);dibPelota(o.x,o.y,o.r,o.rot);x.restore()}
   if(this.j)this.dibujaJ();if(!this.g)this.repisa().forEach(u=>{redonda(u.x,u.y,40,true,this.j&&this.j.i===u.i);dibJuguete(u.i,u.x,u.y+31,.205)});
   if(!this.g)this.ropero().forEach(u=>{const on=(save.traje&&puedeUsar(save.traje)?save.traje:null)===u.id;x.save();soft(10,5);x.beginPath();x.arc(u.x,u.y,52,0,T);x.fillStyle='#fff';x.fill();x.restore();x.save();x.beginPath();x.arc(u.x,u.y,47,0,T);x.clip();if(u.id)amigo(TRAJES[u.id][0],u.x,u.y+66,122,{},hojaTrajes(u.id));else spr('t1',u.x,u.y+66,122,{still:true});x.restore();x.lineWidth=7;x.strokeStyle=on?'#ffd23c':'#e6ddf2';x.beginPath();x.arc(u.x,u.y,50,0,T);x.stroke()});
-  if(this.g&&this.g.s)tarjetaPalabra(this.g,port?W/2:W*.62,port?225:120,this.kp)}};
+  if(this.g&&this.g.s)tarjetaPalabra(this.g,port?W/2:W*.62,port?225:120,this.kp);
+  if(this.fase==='juego')this.dibujaReloj()}};
+// ---------- un minuto de juguetes: después invita al juego que sigue, y al pasar cualquier juego (también uno repetido) se vuelve a abrir ----------
+const SALA=60,salaAbierta=()=>(save.sala??SALA)>=8;let faltaSala=-9;
+Object.assign(Regalo,{
+ // el reloj corre solo mientras se puede jugar
+ reloj(){const d=Math.min(.1,t-(this.tr||t));this.tr=t;if(this.fase!=='juego'||!accept||this.inv)return;this.queda-=d;if(!this.g){const n=Math.ceil(Math.max(0,this.queda)/5);save.sala=Math.max(0,this.queda);if(n!==this.nq){this.nq=n;mem.set(save)}}
+  if(this.queda<=0&&!(this.b&&this.b.y<this.piso-this.b.r-220))this.invita()},
+ async invita(){this.inv=t;accept=false;bubble=null;const g=this.g;if(!g){save.sala=0;mem.set(save)}snd('bien');N.mode='party';N.since=t;say('¡Vamos a otro juego!');await voice(2.2);if(g){salirRegalo();return}const i=recomendado();cambia(()=>{ultimo=i;juegos()[i].ir()})},
+ dibujaReloj(){this.reloj();const k=cl(this.queda/SALA),a=W-265,b=62,u=this.queda<10&&!this.inv?1+Math.sin(t*6)*.06:1;x.save();x.translate(a,b);x.scale(u,u);x.save();soft(10,4);x.beginPath();x.arc(0,0,31,0,T);x.fillStyle='#fff';x.fill();x.restore();if(k>0){x.beginPath();x.moveTo(0,0);x.arc(0,0,24,-T/4,-T/4+T*k);x.closePath();x.fillStyle=k<.17?'#ff9a2e':'#58c26e';x.fill()}x.lineWidth=4;x.strokeStyle='#d9cfe8';x.beginPath();x.arc(0,0,27,0,T);x.stroke();x.restore();
+  if(this.inv){const j=juegos()[recomendado()],z=back(cl((t-this.inv)/.4));if(z>0)cartaJuego(j,W/2,port?H*.36:H*.36,z*(1+Math.sin(t*5)*.03))}}});
+function redondel(j,a,b,r){x.beginPath();x.arc(a,b,r,0,T);x.fillStyle='#fffaf0';x.fill();x.beginPath();x.arc(a,b,r-8,0,T);x.fillStyle=j.c;x.fill();x.save();x.beginPath();x.arc(a,b,r-8,0,T);x.clip();icono(j.id,a,b,r);x.restore()}
+function cartaJuego(j,a,b,k){x.save();x.translate(a,b);x.scale(k,k);x.save();soft(20,8);x.beginPath();x.arc(0,0,118,0,T);x.fillStyle='#ffd23c';x.fill();x.restore();redondel(j,0,0,108);x.restore()}
+// en el menú, si ya se usó el minuto: primero un juego (dibujo) y después la caja
+function pideSala(){if(salaAbierta()){irSala();return}if(irisT||yendo)return;faltaSala=t;negado={i:-1,s:t+1.4};snd('plop',.9);say('¡Primero un juego, y después los juguetes!')}
+function dibujaFaltaSala(){const l=t-faltaSala;if(l>4.2)return;const k=Math.min(back(cl(l/.35)),1-cl((l-3.9)/.3)),a=W/2,b=port?H*.24:H*.3;if(k<=0)return;const uno=l<1.3;x.save();x.translate(a,b);x.scale(k,k);x.save();soft(20,8);rr(-190,-88,380,176,44);x.fillStyle='#fffdf0';x.fill();x.restore();x.save();x.translate(-102,0);const p=uno?1.08:1;x.scale(p,p);redondel(juegos()[recomendado()],0,0,66);x.restore();x.beginPath();x.moveTo(-14,-20);x.lineTo(20,0);x.lineTo(-14,20);x.closePath();x.fillStyle='#35b45a';x.fill();caja(104,58,(uno?.6:.68),0,uno?0:Math.sin(t*8)*.06);x.restore()}
 function abreRegalo(g){limpia();mode='mini';mini=Regalo;Regalo.fin=Regalo.usado=false;Regalo.sale=null;Regalo.cajaK=1;Regalo.abre(g)}
 function salaRegalos(){limpia();mode='mini';mini=Regalo;Regalo.fin=true;Regalo.usado=true;Regalo.sala()}
 // después del regalo se vuelve a la pantalla de premio
