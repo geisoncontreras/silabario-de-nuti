@@ -1,5 +1,5 @@
 {
-"version": 1798681882,
+"version": 1798688562,
 "app": 12,
 "archivos": {
 "font/f6.woff2": "d2e6ffd4b134f7ead259ab52c0bb36bb2490e3d70e52b76581ecae3f3377a78c",
@@ -63,8 +63,8 @@
 "js/app.js": "ebda0e32e03dd9883815417c41b08bafd06095901fb87985bcdf8d167699e6b3",
 "js/letras.js": "772d2ff83fb22493555bd2e877adaa037da3ab80dfdd200060a11ba5c3fdc72a",
 "js/menu.js": "b164deba7169e9e9cb20a4c33e35b32d10b9513f6924c3e1bf97fe73d2821865",
-"js/minijuegos.js": "2a3c77065e666c6b193a8758f354e0d4e75c6749ddc32355e37607f66245f29c",
-"js/minijuegos2.js": "01944951107912fbe491354e31b20f9318ed74950f803bfd730a300327259b85",
+"js/minijuegos.js": "e78d5caac6ffc5d9a1881d9dd59f5cfb87ad7ce712bb7ba4a380a6ea0d5b5b85",
+"js/minijuegos2.js": "4dc61304d7ef35197466b1b4cb6eacd122cd65a5ec791360f08defd6bd2bb96a",
 "js/personajes.js": "e9f6ab3087c8cd9182ba6aba13ccc331c0d2370fad6546436dbc9f812d0d662a",
 "js/regalos.js": "bb13a1727ef6ac7b05ceeffbcd8bb15f5a0f2105de90a9a328081fb2f86a0112",
 "js/teclado.js": "9bb9f9374f21f0fcde0d5ba2ca3c1ee8dacb02479b5036b5c14745b716e03ba7",
